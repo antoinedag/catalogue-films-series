@@ -17,8 +17,8 @@ Le notebook utilise ces dossiers sous `/content`. Si l'extension les place dans 
 
 ## Accéder au catalogue
 
-1. Partager le dossier Drive de référence avec le compte Google de chaque membre.
-2. Dans le Drive de chaque membre, ajouter si nécessaire un raccourci sous **Mon Drive** vers le dossier partagé, nommé `Catalogue Films et Séries`.
+1. Ouvrir la [livraison Drive partagée](https://drive.google.com/drive/folders/1KlFOrEIeMe_ixCd7V11_Ep85r-ecK9FO), déjà accessible par lien. Le dossier parent n'est pas nécessaire.
+2. Dans le Drive de chaque membre, ajouter un raccourci sous **Mon Drive** vers ce dossier partagé, nommé `catalogue_tmdb_20000_2026-09-27`.
 3. Dans le notebook, mettre `UTILISER_DRIVE = True`, puis adapter `DOSSIER_LIVRAISON` si nécessaire.
 4. Tout exécuter et autoriser le montage Drive. Le notebook restaure la base dans `/content/catalogue_tmdb`, puis l'ouvre en lecture seule.
 

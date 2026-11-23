@@ -34,9 +34,9 @@ Chacun configure sa propre identité Git si elle n'existe pas : `git config user
 
 ## Récupérer les données
 
-Ouvrir le [dossier Drive du catalogue](https://drive.google.com/drive/folders/1GOrpgweB3t_crETXA2K7d-YLs4UFUCZ3). Si le dossier n'est pas accessible, Antoine doit attribuer les accès Google aux membres concernés ; l'accès GitHub ne donne pas accès à Drive.
+Ouvrir directement la [livraison Drive partagée du catalogue](https://drive.google.com/drive/folders/1KlFOrEIeMe_ixCd7V11_Ep85r-ecK9FO). Ce sous-dossier est déjà partagé par lien avec modification autorisée. Le dossier parent est privé : utiliser ce lien direct et conserver les fichiers de référence pour l'équipe.
 
-La livraison de référence est `catalogue_tmdb_20000_2026-09-27` (données du 27 septembre 2026). Télécharger le manifeste `catalogue_tmdb_20000_drive_manifest.json` et toutes les parties dans le même dossier. Les deux dernières parties correspondent au JSON ; pour la procédure commune ci-dessous, conserver l'ensemble de la livraison.
+La livraison de référence est `catalogue_tmdb_20000_2026-09-27` (données du 27 septembre 2026). Télécharger le manifeste `catalogue_tmdb_20000_drive_manifest.json` et toutes les parties dans le même dossier : deux parties JSON et quatre parties SQLite. Pour la procédure commune ci-dessous, conserver l'ensemble de la livraison.
 
 Reconstruire et vérifier les fichiers, en adaptant le chemin de téléchargement :
 
