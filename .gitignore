@@ -1,0 +1,30 @@
+.venv/
+__pycache__/
+.pytest_cache/
+data/
+data_tmdb/
+*.env
+.env
+*.json.bz2
+*.tsv.gz
+
+# Secrets et fichiers locaux
+.env.*
+!.env.example
+*.pem
+*.key
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+
+# Bases, archives et sorties : livraison sur Drive
+*.sqlite3
+*.sqlite3-*
+*.db
+*.zip
+*.gz
+*.part*
+artifacts/
+dist/
+build/
+*.egg-info/

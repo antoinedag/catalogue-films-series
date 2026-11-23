@@ -1,0 +1,30 @@
+[project]
+name = "catalogue-films-series"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+  "beautifulsoup4>=4.12,<5",
+  "ijson>=3.3,<4",
+  "lxml>=5,<7",
+  "orjson>=3.10,<4",
+  "python-dotenv>=1,<2",
+  "requests>=2.32,<3",
+]
+
+[project.scripts]
+catalogue-films-series = "catalogue.cli:main"
+catalogue-tmdb = "catalogue_tmdb.cli:main"
+
+[dependency-groups]
+notebook = [
+  "ipykernel>=6.29,<8",
+  "nbformat>=5.10,<6",
+  "nbclient>=0.10,<1",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["catalogue", "catalogue_tmdb", "plateforme"]

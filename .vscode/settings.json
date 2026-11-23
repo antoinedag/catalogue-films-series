@@ -1,0 +1,11 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv",
+  "files.exclude": { "**/__pycache__": true },
+  "search.exclude": {
+    "**/.venv": true,
+    "data": true,
+    "data_tmdb": true
+  },
+  "files.insertFinalNewline": true,
+  "files.trimTrailingWhitespace": true
+}

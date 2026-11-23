@@ -1,0 +1,24 @@
+name: Tâche
+description: Définir un travail avec un résultat vérifiable
+title: '[Tâche] '
+body:
+  - type: textarea
+    id: objectif
+    attributes:
+      label: Objectif
+      description: Quel comportement veut-on obtenir ?
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Critères de réussite
+      description: Une liste de résultats qui permettent de terminer la tâche.
+      value: '- [ ] '
+    validations:
+      required: true
+  - type: textarea
+    id: perimetre
+    attributes:
+      label: Fichiers et coordination
+      description: Fichiers concernés, dépendances et personne à solliciter pour la relecture.

@@ -1,0 +1,22 @@
+name: Bug
+description: Signaler un problème reproductible
+title: '[Bug] '
+body:
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Étapes de reproduction
+      description: Commande, paramètres et message d'erreur sans secret.
+    validations:
+      required: true
+  - type: textarea
+    id: attendu
+    attributes:
+      label: Résultat attendu et résultat observé
+    validations:
+      required: true
+  - type: input
+    id: environnement
+    attributes:
+      label: Environnement
+      placeholder: Windows / Colab, version Python, branche ou commit

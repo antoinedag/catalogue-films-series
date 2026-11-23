@@ -1,0 +1,64 @@
+# Démarrer avec l'équipe
+
+## Outils et équipe
+
+- GitHub : code, notebooks, issues et relectures.
+- VS Code : développement sur chaque ordinateur.
+- Drive : catalogue complet et fichiers volumineux.
+- Colab : exécution facultative des notebooks et calculs lourds.
+
+| Membre | Compte GitHub | Rôle initial |
+|---|---|---|
+| 1 | antoinedag | Administration du dépôt et coordination |
+| 2 | Abischai32 | Contributeur ; tâches à choisir |
+| 3 | tresorkoula17-stack | Contributeur ; tâches à choisir |
+| 4 | willinoob | Contributeur ; tâches à choisir |
+
+Les domaines de développement seront répartis ensemble, sans présumer des compétences de chacun. Chaque personne prend une issue, avec une autre personne pour la relecture.
+
+## Première installation
+
+Installer [Git](https://git-scm.com/downloads), [VS Code](https://code.visualstudio.com/) et [uv](https://docs.astral.sh/uv/getting-started/installation/). Accepter l'invitation au dépôt privé, puis dans PowerShell :
+
+```powershell
+git clone https://github.com/antoinedag/catalogue-films-series.git
+cd catalogue-films-series
+uv sync --locked
+uv run --locked python -m unittest discover -s tests -v
+code .
+```
+
+`uv` peut installer une version compatible de Python si nécessaire. Dans VS Code, accepter les recommandations d'extensions et sélectionner l'interpréteur `.venv`.
+
+Chacun configure sa propre identité Git si elle n'existe pas : `git config user.name "Votre nom"` et `git config user.email "Votre adresse GitHub ou noreply"`. Ne pas utiliser l'identité d'un autre membre.
+
+## Récupérer les données
+
+Ouvrir le [dossier Drive du catalogue](https://drive.google.com/drive/folders/1GOrpgweB3t_crETXA2K7d-YLs4UFUCZ3). Si le dossier n'est pas accessible, Antoine doit attribuer les accès Google aux membres concernés ; l'accès GitHub ne donne pas accès à Drive.
+
+La livraison de référence est `catalogue_tmdb_20000_2026-09-27` (données du 27 septembre 2026). Télécharger le manifeste `catalogue_tmdb_20000_drive_manifest.json` et toutes les parties dans le même dossier. Les deux dernières parties correspondent au JSON ; pour la procédure commune ci-dessous, conserver l'ensemble de la livraison.
+
+Reconstruire et vérifier les fichiers, en adaptant le chemin de téléchargement :
+
+```powershell
+uv run --locked python -m catalogue_tmdb restore --manifest "C:\chemin\telechargement\catalogue_tmdb_20000_drive_manifest.json" --output-dir "data_tmdb/output"
+uv run --locked python examples/consulter_catalogue.py
+```
+
+La restauration contrôle tailles et empreintes ; ne pas utiliser une partie compressée comme une base SQLite. Prévoir plusieurs Go libres pour les archives et les fichiers reconstruits. Ne pas relancer la collecte TMDB pour simplement consulter le catalogue.
+
+## Notebook en local
+
+```powershell
+uv sync --locked --group notebook
+```
+
+Ouvrir `notebooks/01_demarrage_catalogue.ipynb`, choisir le noyau Python de `.venv`, puis **Tout exécuter**. La base est ouverte en lecture seule. Aucun GPU ni jeton TMDB n'est nécessaire.
+
+Pour Colab, suivre [COLAB_VSCODE.md](COLAB_VSCODE.md). Pour contribuer, suivre [CONTRIBUTING.md](../CONTRIBUTING.md).
+
+## Organisation hebdomadaire
+
+Au début d'une séance : dix minutes pour choisir les tâches, identifier les dépendances et les fichiers communs. Pendant la séance : une issue par tâche, un responsable et un relecteur. En fin de séance : pousser les branches, noter les blocages dans les issues et mettre à jour l'état des travaux.
+
+Utiliser les états **À faire → En cours → À relire → Terminé**. Commencer avec les issues et leurs labels ; un tableau GitHub Projects est facultatif. Le [backlog initial](BACKLOG.md) fournit les premiers travaux proposés.
