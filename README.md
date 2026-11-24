@@ -1,6 +1,6 @@
 # Catalogue JSON de films et séries
 
-> **Travail en équipe :** commencer par [DEMARRAGE_EQUIPE.md](docs/DEMARRAGE_EQUIPE.md), puis consulter les [règles de contribution](CONTRIBUTING.md), le [guide Colab / VS Code](docs/COLAB_VSCODE.md) et le [backlog](docs/BACKLOG.md). Le notebook de démarrage est dans `notebooks/01_demarrage_catalogue.ipynb`. GitHub conserve le code ; Drive conserve les données volumineuses.
+> **Travail en équipe :** commencer par [DEMARRAGE_EQUIPE.md](docs/DEMARRAGE_EQUIPE.md), puis consulter les [règles de contribution](CONTRIBUTING.md), le [guide Colab / VS Code](docs/COLAB_VSCODE.md) et le [backlog](docs/BACKLOG.md). Le notebook de démarrage est dans `notebooks/01_demarrage_catalogue.ipynb`. GitHub conserve le code et les catalogues finaux JSON/SQLite avec Git LFS ; Drive reste une copie de livraison et sert au parcours Colab.
 
 > Le nouveau catalogue léger (10 000 films + 10 000 séries, JSON et SQLite) est documenté dans [README_TMDB.md](README_TMDB.md). Le programme décrit ci-dessous est l'ancien parcours Wikidata ; ses données restent conservées à part.
 

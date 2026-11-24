@@ -27,7 +27,7 @@ uv run python -m catalogue_tmdb validate
 uv run python -m catalogue_tmdb manifest
 ```
 
-Le dossier `data_tmdb` est distinct de `data` et ignoré par Git. `data_tmdb/work/collecte.sqlite3` conserve la progression ; les livrables sont `data_tmdb/output/catalogue_tmdb_20000.json` et `data_tmdb/output/catalogue_tmdb_20000.sqlite3`. `run` choisit le dernier jour pour lequel les trois [exports TMDB](https://developer.themoviedb.org/docs/daily-id-exports) existent, lit les fichiers gzip ligne par ligne, et fige cette date dans la base de travail. Il retient jusqu'à 30 000 candidats par type dans l'ordre du score de popularité, en excluant les films adultes ou vidéo et les séries présentes dans l'export adulte. Si un candidat n'a plus de fiche API ou est signalé adulte, le suivant le remplace. Une sortie incomplète est refusée.
+Le dossier `data_tmdb` est distinct de `data` et ignoré par Git, à l'exception des deux catalogues finaux déjà suivis avec Git LFS : `data_tmdb/output/catalogue_tmdb_20000.json` et `data_tmdb/output/catalogue_tmdb_20000.sqlite3`. Après clonage, `git lfs pull` récupère ces fichiers ; voir le [guide d'équipe](docs/DEMARRAGE_EQUIPE.md). `data_tmdb/work/collecte.sqlite3` conserve la progression et reste local. `run` choisit le dernier jour pour lequel les trois [exports TMDB](https://developer.themoviedb.org/docs/daily-id-exports) existent, lit les fichiers gzip ligne par ligne, et fige cette date dans la base de travail. Il retient jusqu'à 30 000 candidats par type dans l'ordre du score de popularité, en excluant les films adultes ou vidéo et les séries présentes dans l'export adulte. Si un candidat n'a plus de fiche API ou est signalé adulte, le suivant le remplace. Une sortie incomplète est refusée.
 
 ## Données livrées
 
