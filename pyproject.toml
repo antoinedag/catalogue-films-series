@@ -4,6 +4,7 @@ version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
   "beautifulsoup4>=4.12,<5",
+  "flask>=3.1,<4",
   "ijson>=3.3,<4",
   "lxml>=5,<7",
   "orjson>=3.10,<4",
@@ -20,6 +21,9 @@ notebook = [
   "ipykernel>=6.29,<8",
   "nbformat>=5.10,<6",
   "nbclient>=0.10,<1",
+  "pandas>=3.1.1",
+  "matplotlib>=3.11.2",
+  "nbconvert>=7.17.2",
 ]
 
 [build-system]

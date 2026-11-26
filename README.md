@@ -1,5 +1,9 @@
 # Catalogue JSON de films et séries
 
+> **Tester Mauve en équipe :** suivre [le guide de la branche de test](docs/TESTER_MAUVE.md), puis lancer `uv run --locked python -m plateforme.web --port 8000` et ouvrir http://localhost:8000. Voir [le guide de l’application locale](README_MAUVE.md) pour les cartes, les filtres et le carrousel.
+
+> **Recommandation personnalisée :** le mode **Mes goûts** part de trois films aimés et propose cinq films expliqués. Le [guide du moteur et du rendu scolaire](README_RECOMMANDATION.md) présente le calcul et le notebook à exécuter `notebooks/02_recommandation_personnalisee.ipynb`.
+
 > **Travail en équipe :** commencer par [DEMARRAGE_EQUIPE.md](docs/DEMARRAGE_EQUIPE.md), puis consulter les [règles de contribution](CONTRIBUTING.md), le [guide Colab / VS Code](docs/COLAB_VSCODE.md) et le [backlog](docs/BACKLOG.md). Le notebook de démarrage est dans `notebooks/01_demarrage_catalogue.ipynb`. GitHub conserve le code et les catalogues finaux JSON/SQLite avec Git LFS ; Drive reste une copie de livraison et sert au parcours Colab.
 
 > Le nouveau catalogue léger (10 000 films + 10 000 séries, JSON et SQLite) est documenté dans [README_TMDB.md](README_TMDB.md). Le programme décrit ci-dessous est l'ancien parcours Wikidata ; ses données restent conservées à part.

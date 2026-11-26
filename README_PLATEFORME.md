@@ -1,6 +1,8 @@
 # Consulter le catalogue depuis Python
 
-Le package `plateforme` fournit l'accès aux données pour la future plateforme : recherche de titres, lecture d'une fiche, exploration et liste des genres. Il utilise uniquement la bibliothèque standard Python. Cette étape ne contient pas encore de moteur de recommandation, de serveur HTTP, d'interface graphique ou de comptes utilisateurs.
+La couche `CatalogueRepository` du package `plateforme` fournit l’accès aux données : recherche de titres, lecture d’une fiche, exploration et liste des genres. Cette couche utilise uniquement la bibliothèque standard Python.
+
+La copie personnelle propose maintenant aussi **Mauve**, une interface web et un serveur Flask local, décrits dans [README_MAUVE.md](README_MAUVE.md). Le mode Explorer classe les titres filtrés par popularité ; le mode Mes goûts utilise un [moteur de recommandation par contenu et son notebook de comparaison](README_RECOMMANDATION.md). Aucun compte utilisateur ni entraînement supervisé n’est ajouté.
 
 ## Installation et exemple exécutable
 
