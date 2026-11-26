@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import sqlite3
 import zipfile
+from contextlib import closing
 from datetime import date, datetime, timezone
 from decimal import Decimal
 from pathlib import Path
@@ -23,10 +24,9 @@ def validate_json(path: Path, archive_dir: Path) -> dict[str, Any]:
     if (metadata.get("dossier_drive") or {}).get("id") != DRIVE_FOLDER_ID:
         raise ValueError("Référence du dossier Drive incorrecte")
     archive_names: dict[str, set[str]] = {}
-    ids = sqlite3.connect(":memory:")
-    ids.execute("CREATE TABLE id(qid TEXT PRIMARY KEY)")
     count = 0
-    with path.open("rb") as file:
+    with closing(sqlite3.connect(":memory:")) as ids, path.open("rb") as file:
+        ids.execute("CREATE TABLE id(qid TEXT PRIMARY KEY)")
         for item in ijson.items(file, "titres.item"):
             qid = item.get("id")
             if not qid or item.get("type") not in ("film", "serie"):

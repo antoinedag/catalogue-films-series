@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b090f">
+  <meta name="description" content="Une envie, quelques choix, ton prochain film ou ta prochaine série. Découvre Mauve.">
+  <title>Mauve — Trouve ta prochaine histoire</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/mark.svg">
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/assets/selection.css">
+  <link rel="stylesheet" href="/assets/modes.css">
+  <script src="/assets/selection-layout.js" defer></script>
+  <script src="/assets/app.js" defer></script>
+  <script src="/assets/modes.js" defer></script>
+</head>
+<body>
+  <svg class="svg-definitions" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="violet" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f0c8ff"/><stop offset=".18" stop-color="#c779ff"/><stop offset=".5" stop-color="#8c1bff"/><stop offset="1" stop-color="#4700af"/></linearGradient>
+      <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".38" stop-color="#d990ff"/><stop offset=".65" stop-color="#6c00d8"/><stop offset="1" stop-color="#e6a9ff"/></linearGradient>
+      <symbol id="play" viewBox="0 0 160 160"><path d="M40 28Q38 17 51 24L132 69Q150 80 132 91L51 136Q38 144 40 130Z" fill="#390069" stroke="#850eff" stroke-width="6" transform="translate(0 5)"/><path d="M40 23Q38 12 51 19L132 64Q150 75 132 86L51 131Q38 139 40 125Z" fill="url(#violet)" stroke="url(#edge)" stroke-width="4"/><path d="M46 30L120 71L51 111Z" fill="#d8a2ff" opacity=".14"/><path d="M46 29L49 122" fill="none" stroke="#fff" stroke-width="2" opacity=".6"/></symbol>
+      <symbol id="series" viewBox="0 0 160 160"><rect x="36" y="25" width="103" height="78" rx="17" fill="#2a133b" stroke="#a649e6" stroke-width="3" transform="rotate(13 85 80)"/><rect x="20" y="49" width="112" height="82" rx="17" fill="url(#violet)" stroke="url(#edge)" stroke-width="4"/><path d="M67 68L98 90L67 112Z" fill="#f2dcff"/><path d="M31 59H105" stroke="#fff" stroke-width="2" opacity=".5"/></symbol>
+      <symbol id="spark" viewBox="0 0 120 120"><path d="M60 9Q63 53 107 60Q63 64 60 111Q56 65 12 60Q56 54 60 9Z" fill="url(#violet)" stroke="url(#edge)" stroke-width="2"/></symbol>
+      <symbol id="chevron" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+      <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="bow" viewBox="0 0 140 140"><path d="M44 22Q101 70 44 118" fill="none" stroke="url(#edge)" stroke-width="5" stroke-linecap="round"/><path d="m44 22 31 48-31 48" fill="none" stroke="#cdb1e8" stroke-width="1.5"/><path d="M34 70h80m-13-10 13 10-13 10" fill="none" stroke="#e2b3ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    </defs>
+  </svg>
+  <div class="ambient" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="Mauve, accueil"><span class="brand-icon"><svg><use href="#play"/></svg></span>mauve<span class="brand-dot">.</span></a>
+    <span class="header-caption">MOINS CHERCHER. <span>PLUS RESSENTIR.</span></span>
+    <div id="mode-switch" class="mode-switch" role="group" aria-label="Mode de découverte" hidden>
+      <span class="mode-thumb" aria-hidden="true"></span>
+      <button type="button" data-mode="explore" aria-pressed="false">Explorer</button>
+      <button type="button" data-mode="taste" aria-pressed="false">Mes goûts</button>
+    </div>
+    <button type="button" id="restart" class="quiet-button" hidden>Recommencer <span aria-hidden="true">↻</span></button>
+  </header>
+  <main>
+    <section id="home-view" class="home-view" aria-labelledby="home-title">
+      <p class="eyebrow">UNE ENVIE. DEUX FAÇONS DE LA SUIVRE.</p>
+      <h1 id="home-title">Ta prochaine histoire<span>commence avec toi.</span></h1>
+      <p class="description">Tu as déjà des films en tête, ou tu te laisses surprendre ?</p>
+      <div class="entry-options">
+        <button type="button" class="entry-card" data-mode="explore">
+          <svg class="entry-art" aria-hidden="true"><use href="#spark"/></svg>
+          <span class="entry-caption">SUIVRE UNE ENVIE</span><strong>Je pars de zéro</strong>
+          <span>Des cartes, quelques préférences.<br>Une histoire qui colle à ton moment.</span>
+          <span class="entry-tag">Films & séries</span>
+        </button>
+        <button type="button" class="entry-card" data-mode="taste">
+          <svg class="entry-art" aria-hidden="true"><use href="#play"/></svg>
+          <span class="entry-caption">PARTIR DE MES COUPS DE CŒUR</span><strong>J’ai des films en tête</strong>
+          <span>Trois films que tu aimes.<br>Cinq nouvelles pistes à découvrir.</span>
+          <span class="entry-tag">Recommandations personnalisées</span>
+        </button>
+      </div>
+      <p class="home-note">Une fois lancé, change de mode à tout moment. Tes choix restent là.</p>
+    </section>
+    <div id="explore-view" hidden>
+    <nav id="breadcrumbs" class="breadcrumbs" aria-label="Tes préférences" hidden></nav>
+    <section id="discovery" class="discovery" aria-labelledby="question">
+      <div class="chapter"><span id="chapter-label">UNE ENVIE DE CINÉMA</span><span class="chapter-line"></span><span id="step-count">01 / 12</span></div>
+      <h1 id="question">Ta prochaine histoire<span>commence ici.</span></h1>
+      <p id="description" class="description">Quelques choix. Le bon programme. Juste pour toi.</p>
+      <div id="notice" class="notice" hidden></div>
+      <div id="error" class="error-box" role="alert" hidden><p id="error-message"></p><button type="button" id="retry" class="text-button">Réessayer</button></div>
+      <div id="choice-stage" class="choice-stage" aria-label="Choisis une carte, ou glisse à gauche ou à droite" aria-busy="true">
+        <div class="loading"><span class="loader"></span>On prépare tes histoires…</div>
+      </div>
+      <p id="interaction-status" class="sr-only" role="status" aria-live="polite"></p>
+      <div id="selected-platforms" class="selected-platforms" hidden></div>
+      <div id="gesture-hint" class="gesture-hint"><span class="keycap">←</span><span>Glisse pour choisir <span class="hint-or">ou clique sur une carte</span></span><span class="keycap">→</span></div>
+      <div class="journey-actions">
+        <button type="button" id="back" class="quiet-button" hidden><svg class="small-icon"><use href="#chevron"/></svg>Retour</button>
+        <button type="button" id="skip" class="text-button" hidden>Peu importe</button>
+        <button type="button" id="continue-platforms" class="primary-button" hidden>Continuer avec mes plateformes</button>
+        <button type="button" id="finish" class="quiet-button" hidden>Voir ma sélection</button>
+      </div>
+      <div id="progress" class="progress" aria-label="Progression"></div>
+      <p id="intro-note" class="intro-note">20 000 histoires. <span>Une seule envie : la tienne.</span></p>
+    </section>
+    <section id="recommendations" class="recommendations" aria-labelledby="results-title" hidden>
+      <div class="results-heading"><div><p class="eyebrow">ÇA SE PRÉCISE</p><h2 id="results-title">Déjà dans ton univers<span>.</span></h2><p id="results-description">Les plus populaires dans ta sélection</p></div><div class="carousel-controls"><span id="match-count"></span><button type="button" id="carousel-prev" class="icon-button" aria-label="Titres précédents"><svg><use href="#chevron"/></svg></button><button type="button" id="carousel-next" class="icon-button" aria-label="Titres suivants"><svg class="flipped"><use href="#chevron"/></svg></button></div></div>
+      <div id="carousel" class="carousel" aria-live="polite" aria-busy="false"></div>
+      <p class="catalogue-note">Popularité et disponibilités du catalogue du <span id="catalogue-date">27 septembre 2026</span>. Les disponibilités peuvent évoluer.</p>
+    </section>
+    </div>
+    <section id="taste-view" class="taste-view" aria-labelledby="taste-title" hidden>
+      <p class="eyebrow">TES GOÛTS FONT LE PREMIER PAS</p>
+      <h1 id="taste-title">Trois films que tu aimes.<span>Cinq à découvrir.</span></h1>
+      <p class="description">Choisis trois coups de cœur. On cherche ce qui les rapproche.</p>
+      <form id="taste-form" autocomplete="off">
+        <div id="seed-slots" class="seed-slots"></div>
+        <div class="taste-submit-row"><span id="seed-count">0 / 3 films choisis</span><button type="submit" id="taste-submit" class="primary-button" disabled>Trouver mes 5 films</button></div>
+      </form>
+      <p id="taste-status" class="taste-status" role="status" aria-live="polite"></p>
+      <div id="taste-error" class="error-box" role="alert" hidden></div>
+      <section id="taste-results" class="taste-results" aria-labelledby="taste-results-title" hidden>
+        <div class="taste-results-heading"><p class="eyebrow">DE NOUVEAUX COUPS DE CŒUR ?</p><h2 id="taste-results-title">Des histoires dans tes cordes<span>.</span></h2><p class="description">Des points communs avec tes films, et une place pour la découverte.</p></div>
+        <div id="taste-result-cards" class="taste-result-cards"></div>
+        <p class="taste-footnote">La proximité décrit des caractéristiques communes ; elle n’est pas une probabilité de te plaire. Les films choisis sont exclus. Au moins 100 votes par proposition.</p>
+      </section>
+    </section>
+  </main>
+  <footer><span>Fait pour les indécis. Et les passionnés.</span><span>Données <strong>TMDB</strong> · Disponibilités <strong>JustWatch</strong><span class="footer-detail"> · Sans approbation ni certification de TMDB.</span></span></footer>
+  <dialog id="detail-dialog" aria-labelledby="detail-title"><button type="button" id="close-detail" class="icon-button dialog-close" aria-label="Fermer la fiche"><svg><use href="#close"/></svg></button><div id="detail-content"></div></dialog>
+</body>
+</html>

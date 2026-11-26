@@ -1,0 +1,92 @@
+"""Run Mauve locally: uv run --locked python -m plateforme.web."""
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+
+from flask import Flask, jsonify, request, send_from_directory
+from werkzeug.exceptions import HTTPException
+
+from .catalogue import CatalogueDatabaseError, CatalogueRepository
+from .discovery import DiscoveryService
+from .recommendation import RecommendationEngine
+
+
+def create_app(db_path: str | Path | None = None) -> Flask:
+    app = Flask(__name__, static_folder="web_assets", static_url_path="/assets")
+    app.config["MAX_CONTENT_LENGTH"] = 32 * 1024
+    app.json.ensure_ascii = False
+    service = DiscoveryService(CatalogueRepository(db_path))
+    app.extensions["discovery"] = service
+    recommender = RecommendationEngine(service)
+    app.extensions["recommender"] = recommender
+
+    @app.get("/")
+    def index():
+        return send_from_directory(app.static_folder, "index.html")
+
+    @app.get("/api/config")
+    def config():
+        return jsonify(service.config())
+
+    @app.post("/api/discover")
+    def discover():
+        return jsonify(service.discover(request.get_json()))
+
+    @app.get("/api/titles/<title_id>")
+    def title(title_id):
+        item = service.detail(title_id)
+        return (jsonify(item), 200) if item else (jsonify(error="Ce titre est introuvable."), 404)
+
+    @app.get("/api/search")
+    def search():
+        return jsonify(recommender.search(request.args.get("q", "")))
+
+    @app.post("/api/recommend")
+    def recommend():
+        data = request.get_json()
+        if not isinstance(data, dict) or not isinstance(data.get("title_ids"), list) or len(data["title_ids"]) != 3:
+            raise ValueError("Sélectionne exactement trois films différents.")
+        return jsonify(recommender.recommend(data["title_ids"]))
+
+    @app.errorhandler(ValueError)
+    def bad_request(error):
+        return jsonify(error=str(error)), 400
+
+    @app.errorhandler(CatalogueDatabaseError)
+    def database_error(error):
+        app.logger.error("Catalogue indisponible: %s", error)
+        return jsonify(error="Le catalogue est momentanément indisponible."), 503
+
+    @app.errorhandler(HTTPException)
+    def http_error(error):
+        return jsonify(error="Requête invalide." if error.code == 400 else error.description), error.code
+
+    @app.after_request
+    def headers(response):
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+        response.headers["Content-Security-Policy"] = "default-src 'self'; img-src 'self' https://image.tmdb.org data:; style-src 'self'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'"
+        if request.path.startswith("/api/"):
+            response.headers["Cache-Control"] = "no-store"
+        return response
+
+    return app
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Mauve, découverte locale de films et séries")
+    parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument("--db", type=Path)
+    args = parser.parse_args()
+    print("Préparation du catalogue en lecture seule…", flush=True)
+    try:
+        app = create_app(args.db)
+    except (FileNotFoundError, CatalogueDatabaseError) as error:
+        parser.exit(1, f"Impossible de démarrer : {error}\n")
+    print(f"Mauve est prête : http://localhost:{args.port} (Ctrl+C pour arrêter)", flush=True)
+    app.run(host="127.0.0.1", port=args.port, debug=False, use_reloader=False)
+
+
+if __name__ == "__main__":
+    main()
