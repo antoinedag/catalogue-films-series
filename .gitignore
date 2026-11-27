@@ -28,3 +28,7 @@ artifacts/
 dist/
 build/
 *.egg-info/
+
+data_dmdb/*
+!data_dmdb/README.md
+
