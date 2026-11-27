@@ -7,3 +7,5 @@
 *.ipynb text eol=lf
 *.ps1 text eol=crlf
 *.pdf binary
+data_tmdb/output/catalogue_tmdb_20000.sqlite3 filter=lfs diff=lfs merge=lfs -text
+data_tmdb/output/catalogue_tmdb_20000.json filter=lfs diff=lfs merge=lfs -text

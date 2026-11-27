@@ -50,6 +50,6 @@ Résoudre les éventuels conflits dans VS Code, relancer les tests, commiter la 
 
 ## Données et clés
 
-Ne pas commiter `.env`, `.venv`, les bases SQLite, archives ou modèles volumineux. Chaque personne utilise une copie locale de la même livraison Drive. Le catalogue de référence reste en lecture seule ; les expériences écrivent dans `artifacts/`, ignoré par Git.
+Les deux catalogues finaux `data_tmdb/output/catalogue_tmdb_20000.json` et `data_tmdb/output/catalogue_tmdb_20000.sqlite3` sont suivis avec Git LFS. Chaque personne les récupère avec `git lfs pull`, ou restaure la même livraison depuis Drive. Ne pas commiter `.env`, `.venv`, les bases de collecte, autres bases SQLite, archives ou modèles volumineux. Le catalogue de référence reste en lecture seule ; les expériences écrivent dans `artifacts/`, ignoré par Git. Toute actualisation des catalogues doit passer par Git LFS et être coordonnée avec l'équipe, car chaque version complète consomme du stockage LFS.
 
 Le fichier `.env.example` peut être copié en `.env` uniquement si une collecte TMDB est nécessaire. Ne jamais remplacer un `.env` existant sans en vérifier l'utilité.
