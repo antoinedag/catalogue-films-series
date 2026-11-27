@@ -6,7 +6,36 @@
 
 > La consultation du catalogue final depuis Python (recherche, fiches, exploration) est documentée dans [README_PLATEFORME.md](README_PLATEFORME.md).
 
-Ce projet construit **un seul JSON UTF-8** à partir du dump complet Wikidata, du fichier officiel de notes IMDb, de l'API TMDB et des introductions Wikipédia analysées avec Beautiful Soup. Seules les fiches ayant une affiche téléchargée sont publiées. Les épisodes et saisons ne forment pas de fiches distinctes. Le programme ne contient aucun moteur de recherche ou de recommandation.
+> Une démo locale de suggestions à partir d'une expression visible est décrite plus bas. Elle demande une photo de façon facultative, traite l'image sur le serveur local et laisse l'utilisateur confirmer la suggestion.
+
+## Démo locale : expressions et suggestions
+
+Cette démo ajoute une petite interface Streamlit avec une bulle d'assistant en bas à droite. L'utilisateur peut choisir une ambiance manuellement ou prendre volontairement une photo. OpenCV recadre le visage, puis un modèle Transformers/PyTorch classe l'expression visible. Pandas regroupe les candidats du catalogue par popularité et genres associés.
+
+Les expressions ne permettent pas de savoir de façon certaine ce qu'une personne ressent. La démo affiche donc la prédiction comme une piste à confirmer. Elle n'identifie pas les personnes. La photo est envoyée au serveur Streamlit local pour l'analyse en mémoire et n'est pas enregistrée par le code de la démo. Au premier lancement, le modèle (environ 343 Mo) est téléchargé depuis Hugging Face ; les photos ne sont pas envoyées à Hugging Face.
+
+Depuis PowerShell, à la racine du projet :
+
+```powershell
+python -m venv .venv-demo
+.\.venv-demo\Scripts\python.exe -m pip install --upgrade pip
+.\.venv-demo\Scripts\python.exe -m pip install -e '.[demo-expression]'
+.\.venv-demo\Scripts\python.exe -m streamlit run demo_expression.py
+```
+
+Dans VS Code, vérifie que le terminal est bien dans le dossier `catalogue-films-series` (celui qui contient `pyproject.toml`). Si le terminal est dans le dossier parent `projet_py` et que `.venv-demo` y a déjà été créé, réutilise-le ainsi :
+
+```powershell
+Set-Location .\catalogue-films-series
+..\.venv-demo\Scripts\python.exe -m pip install -e '.[demo-expression]'
+..\.venv-demo\Scripts\python.exe -m streamlit run demo_expression.py
+```
+
+Streamlit ouvre la démo dans le navigateur. Choisir une ambiance ne nécessite pas de caméra. Pour l'analyse par photo, autoriser la caméra, prendre une image, cliquer sur **Analyser cette photo**, puis sur **Utiliser cette piste** si la suggestion convient. Le catalogue de recommandations est `data_tmdb/output/catalogue_tmdb_20000.sqlite3` ; s'il n'existe pas encore, suivre d'abord le démarrage dans [README_TMDB.md](README_TMDB.md). La démo ne lance pas une caméra en continu.
+
+Pour une utilisation ultérieure, les dépendances de la démo sont optionnelles et séparées des dépendances de collecte. Le modèle utilisé est [`trpakov/vit-face-expression`](https://huggingface.co/trpakov/vit-face-expression), sous licence Apache 2.0, avec une révision fixée dans le code. Les associations expression/genres sont des règles pédagogiques, pas une évaluation scientifique des recommandations.
+
+L'ancien parcours Wikidata décrit ci-dessous construit **un seul JSON UTF-8** à partir du dump complet Wikidata, du fichier officiel de notes IMDb, de l'API TMDB et des introductions Wikipédia analysées avec Beautiful Soup. Seules les fiches ayant une affiche téléchargée sont publiées. Les épisodes et saisons ne forment pas de fiches distinctes. Ce collecteur historique ne contient pas le moteur de recommandations de la démo locale décrite plus haut.
 
 ## État et prérequis
 

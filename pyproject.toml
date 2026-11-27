@@ -11,6 +11,19 @@ dependencies = [
   "requests>=2.32,<3",
 ]
 
+[project.optional-dependencies]
+demo-expression = [
+  "opencv-python>=4.8,<5",
+  "Pillow>=10,<13",
+  "numpy>=1.24,<3",
+  "torch>=2.1,<3",
+  "torchvision>=0.16,<1",
+  "transformers>=4.35,<6",
+  "accelerate>=0.24,<2",
+  "pandas>=2,<4",
+  "streamlit>=1.40,<2",
+]
+
 [project.scripts]
 catalogue-films-series = "catalogue.cli:main"
 catalogue-tmdb = "catalogue_tmdb.cli:main"
