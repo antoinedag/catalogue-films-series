@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ciné-IA — Recherche & Humeur</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🎬 Ciné-IA</h1>
+      <nav>
+        <button class="tab-btn active" data-tab="img">🔍 Recherche par Image</button>
+        <button class="tab-btn" data-tab="mood">🎭 Humeur (15 frames)</button>
+        <button class="tab-btn future" data-tab="genres">🎯 Par Genres (Bientôt)</button>
+      </nav>
+    </header>
+
+    <!-- ONGLET 1 : RECONNAISSANCE PAR IMAGE -->
+    <section id="tab-img" class="panel active">
+      <div class="card grid-2">
+        <div>
+          <h3>1. Choisir une scène</h3>
+          <input type="file" id="imgInput" accept="image/*" />
+          <img id="imgPreview" alt="Aperçu de la scène" />
+          <button class="btn" id="btnIdentify">Identifier le film</button>
+        </div>
+        <div>
+          <h3>2. Correspondances</h3>
+          <div id="imgResults">
+            <p class="muted">Importe une capture de film pour lancer la recherche vectorielle.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ONGLET 2 : RECOMMANDATION PAR HUMEUR -->
+    <section id="tab-mood" class="panel">
+      <div class="card grid-2">
+        <div>
+          <h3>Détection webcam (15 frames)</h3>
+          <video id="webcam" autoplay playsinline muted></video>
+          <canvas id="canvas"></canvas>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="cam-controls">
+            <span id="camStatus" class="muted">Prêt (0/15 frames)</span>
+            <button class="btn" id="btnStartScan">Lancer l'analyse</button>
+          </div>
+        </div>
+        <div>
+          <h3>Ou sélection rapide</h3>
+          <p class="muted">Si tu n'as pas de caméra sous la main :</p>
+          <div class="mood-pills">
+            <button class="btn btn-outline" data-mood="happy">😄 Happy</button>
+            <button class="btn btn-outline" data-mood="sad">😢 Sad</button>
+            <button class="btn btn-outline" data-mood="angry">😤 Angry</button>
+            <button class="btn btn-outline" data-mood="neutral">😐 Neutral</button>
+          </div>
+          <div id="moodSummary"></div>
+        </div>
+      </div>
+      <div id="filmGrid" class="film-list"></div>
+    </section>
+
+    <!-- ONGLET 3 : ESPACE RÉSERVÉ AU FUTUR MOTEUR PAR GENRES -->
+    <section id="tab-genres" class="panel">
+      <div class="placeholder-box">
+        <h3>🎯 Moteur de recommandation par genres</h3>
+        <p class="muted">Espace réservé pour la prochaine étape (filtres multi-genres, notes, années).</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

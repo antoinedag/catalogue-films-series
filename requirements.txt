@@ -1,0 +1,21 @@
+# Serveur web & API (backend.py)
+fastapi
+uvicorn[standard]
+python-multipart
+pydantic
+
+# Traitement d'images & webcam (emotion_record_2.py, backend.py)
+opencv-python
+pillow
+numpy
+
+# Reconnaissance d'émotions (emotion_record_2.py)
+transformers
+torch
+
+# Recherche vectorielle par image (recognition_2.py)
+open-clip-torch
+faiss-cpu
+
+# Données & recommandation SQLite (emotion_recommandation_2.py)
+pandas
