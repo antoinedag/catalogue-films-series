@@ -30,7 +30,9 @@ class VisionMoodTest(unittest.TestCase):
         return self.client.post(path, data={"image": (BytesIO(png() if data is None else data), "test.png")})
 
     def test_imports_do_not_load_models_or_camera(self):
-        code = "import plateforme.web, src.recognition, emotion_record, emotion_recommandation, sys; assert not any(m in sys.modules for m in ['torch','cv2','transformers','open_clip','faiss'])"
+        # The three root scripts are exact upstream sources with eager imports.
+        # Mauve and its adapter must still defer those imports until requested.
+        code = "import plateforme.web, src.recognition, plateforme.light_backend, sys; assert not any(m in sys.modules for m in ['torch','cv2','transformers','open_clip','faiss'])"
         subprocess.run([sys.executable, "-B", "-c", code], check=True, capture_output=True)
 
     def test_upload_validation(self):

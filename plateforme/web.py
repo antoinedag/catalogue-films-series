@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import argparse
+import base64
+import binascii
 from io import BytesIO
 from pathlib import Path
 
@@ -14,6 +16,7 @@ from .recommendation import RecommendationEngine
 from .image_catalogue import ImageCatalogue
 from .mood import MoodRecommender
 from .vision import ModelUnavailable, emotion_detector, image_recognizer, read_image
+from .emotion_scan import EmotionScans
 
 
 class MemoryUploadRequest(Request):
@@ -36,11 +39,14 @@ def create_app(db_path: str | Path | None = None) -> Flask:
     app.extensions["image_catalogue"] = ImageCatalogue(service)
     app.extensions["image_recognizer"] = image_recognizer()
     app.extensions["emotion_detector"] = emotion_detector()
+    app.extensions["emotion_scans"] = EmotionScans()
 
     @app.before_request
     def upload_limit():
         if request.endpoint in {"identify", "emotion"}:
             request.max_content_length = 9 * 1024 * 1024
+        elif request.endpoint == "analyze_frame":
+            request.max_content_length = 12 * 1024 * 1024
 
     def uploaded_image():
         if "image" not in request.files:
@@ -55,6 +61,22 @@ def create_app(db_path: str | Path | None = None) -> Flask:
     @app.post("/api/emotion")
     def emotion():
         return jsonify(app.extensions["emotion_detector"].detect(uploaded_image()))
+
+    @app.post("/api/analyze-frame")
+    def analyze_frame():
+        data = request.get_json()
+        if not isinstance(data, dict) or not isinstance(data.get("image_base64"), str):
+            raise ValueError("Une image_base64 est attendue.")
+        try:
+            encoded = data["image_base64"].split(",", 1)[-1]
+            image = read_image(base64.b64decode(encoded, validate=True))
+        except (binascii.Error, ValueError) as error:
+            raise ValueError("Image base64 invalide ou non prise en charge.") from error
+        result = app.extensions["emotion_scans"].analyze(
+            image, app.extensions["emotion_detector"], data.get("session_id"), data.get("reset", False))
+        if result["status"] == "done":
+            result["films"] = app.extensions["mood"].recommend(result["emotion"])["items"]
+        return jsonify(result)
 
     @app.post("/api/mood")
     def mood():

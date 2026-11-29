@@ -8,6 +8,8 @@ from contextlib import contextmanager
 from pathlib import Path
 from typing import Any, Iterator, Literal, TypedDict
 
+from .config import database_path
+
 
 TitleType = Literal["film", "serie"]
 DEFAULT_DATABASE = (
@@ -93,7 +95,7 @@ def _page(rows: list[sqlite3.Row], limit: int, offset: int) -> TitlePage:
 
 class CatalogueRepository:
     def __init__(self, db_path: str | Path | None = None) -> None:
-        self.db_path = Path(db_path).expanduser().resolve() if db_path is not None else DEFAULT_DATABASE
+        self.db_path = database_path(db_path, default=DEFAULT_DATABASE)
         with self._connect() as db:
             self._validate_schema(db)
 

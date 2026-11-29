@@ -1,18 +1,10 @@
 """Mood-to-genre rules from emotion-reco, using Mauve's read-only catalogue."""
 from __future__ import annotations
 
-import random
+from .light_backend import mood_rules, recommend_original
 
-MOOD_GENRE_MAP = {
-    "happy": [35, 12, 10751, 16, 10402, 10759, 10762],
-    "sad": [18, 10749, 10751, 16, 10402, 10770],
-    "angry": [28, 53, 80, 10752, 10759, 10768],
-    "neutral": [99, 36, 37, 18, 9648],
-}
-MOOD_EXCLUDE_MAP = {
-    "happy": [27, 10752, 80], "sad": [27, 53, 10752],
-    "angry": [10749, 10762], "neutral": [27],
-}
+MOOD_GENRE_MAP = mood_rules()["MOOD_GENRE_MAP"]
+MOOD_EXCLUDE_MAP = mood_rules()["MOOD_EXCLUDE_MAP"]
 MOOD_LABELS = {"happy": "Joyeuse", "sad": "Triste", "angry": "Énervée", "neutral": "Neutre"}
 
 
@@ -34,12 +26,14 @@ class MoodRecommender:
             french = {r[0] for r in db.execute("SELECT id FROM title WHERE titre_fr IS NOT NULL AND TRIM(titre_fr) != ''")}
         candidates = [row for row in self.discovery.rows if row["type"] == "film" and row["id"] in french
                       and (row["votes"] or 0) >= 50 and row["genre"] & wanted and not row["genre"] & excluded]
-        # Discovery rows are already sorted by popularity, then id.
-        candidates.sort(key=lambda row: -len(row["genre"] & wanted))
-        pool = candidates[:pool_size]
-        selected = random.sample(pool, min(limit, len(pool)))
+        # Ranking, genre filtering, exclusions and RANDOM() are executed by the
+        # colleague's unchanged SQL source. Preserve ids for homonymous titles.
+        frame = recommend_original(self.discovery.repository.db_path, emotion, limit, pool_size)
+        rows_by_id = {row["id"]: row for row in self.discovery.rows}
+        selected = [(rows_by_id[result["_mauve_id"]], result) for result in frame.to_dict(orient="records")]
         return {"emotion": emotion, "label": MOOD_LABELS[emotion], "eligible_count": len(candidates),
-                "items": [{**self.discovery.summary(row), "mood_genres": [self.discovery.names["genre"].get(g, g)
-                           for g in sorted(row["genre"] & wanted)], "mood_score": len(row["genre"] & wanted)} for row in selected],
+                "items": [{**self.discovery.summary(row), "mood_genres": (result["Genres_Humeur"].split(", ")
+                           if isinstance(result["Genres_Humeur"], str) else []),
+                           "mood_score": int(result["Score_Humeur"])} for row, result in selected],
                 "catalogue_date": self.discovery.metadata.get("classement_du"),
                 "notice": "Ces propositions suivent une association entre humeur et genres ; tu peux changer d’humeur librement."}

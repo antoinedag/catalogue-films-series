@@ -1,0 +1,9 @@
+{
+  "source_commit": "e2d8a88a9b700ee27dc04d9d9c493d051acf5b12",
+  "source_branch": "origin/version_light",
+  "files": {
+    "emotion_record.py": "d5d2df58504c0a2ca8682be7a83da7f2e9403b9cda66a582149f0bae291b84a8",
+    "emotion_recommandation.py": "bc5cf0e8238ffc875285e6df1f6d1d5ec9d0a66f62f049e86b40f039ae25db14",
+    "recognition.py": "8d4926e7d54b9fbb7a55f1e98febf5a349973e587c60da7b5388fd79e196c0fe"
+  }
+}

@@ -10,6 +10,7 @@ dependencies = [
   "orjson>=3.10,<4",
   "pillow>=10.4,<13",
   "python-dotenv>=1,<2",
+  "pandas>=2.2,<4",
   "requests>=2.32,<3",
 ]
 
@@ -22,7 +23,6 @@ ai = [
   "faiss-cpu>=1.9,<2",
   "transformers>=4.48,<5",
   "opencv-python>=4.10,<5",
-  "pandas>=2.2,<4",
 ]
 
 [project.scripts]
@@ -45,3 +45,8 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["catalogue", "catalogue_tmdb", "plateforme"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"emotion_record.py" = "emotion_record.py"
+"emotion_recommandation.py" = "emotion_recommandation.py"
+"recognition.py" = "recognition.py"

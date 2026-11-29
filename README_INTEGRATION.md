@@ -1,5 +1,12 @@
 # Version finale : Mauve, image et humeur
 
+> **Mise à jour : sources `version_light` reprises sans modification.**
+> Le fonctionnement actuel, le `.env`, les fichiers repris et les vérifications
+> sont décrits dans [le guide d'intégration version_light](docs/INTEGRATION_VERSION_LIGHT.md).
+> Les sections ci-dessous documentent la première intégration ; les anciens
+> appels directs à `emotion_recommandation.py` ne configurent pas le `.env`.
+> Utiliser l'application Mauve et les commandes du nouveau guide.
+
 La branche `version-finale` conserve les trois historiques : `test-mauve`
 (`927b90c`), `reco_image` (`a410473`) et `emotion-reco` (`833f840`). Les deux
 dernières ont été fusionnées avec `--allow-unrelated-histories`, puis leurs scripts

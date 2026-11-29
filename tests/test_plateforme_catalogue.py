@@ -60,7 +60,9 @@ class CatalogueRepositoryTest(unittest.TestCase):
     def test_default_path_targets_final_catalogue(self):
         self.assertEqual(DEFAULT_DATABASE.parts[-3:],
                          ("data_tmdb", "output", "catalogue_tmdb_20000.sqlite3"))
-        with patch("plateforme.catalogue.DEFAULT_DATABASE", self.path):
+        with patch("plateforme.catalogue.DEFAULT_DATABASE", self.path), \
+             patch("plateforme.config.load_dotenv"), \
+             patch.dict("os.environ", {"TMDB_DB_PATH": ""}):
             self.assertEqual(CatalogueRepository().db_path, self.path)
 
     def test_title_fallbacks_and_lightweight_fields(self):
