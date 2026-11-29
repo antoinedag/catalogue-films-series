@@ -1,9 +1,9 @@
 # Sources version_light dans Mauve
 
-Les quatre modes **Explorer, Mes goûts, Image et Humeur** et tous les fichiers de
-`plateforme/web_assets/` de `version-finale` sont conservés. Aucun HTML, CSS ou
-JavaScript de `version_light` n'a été importé. Aucun fichier de l'interface
-existante n'a été modifié par cette intégration.
+Les quatre modes **Explorer, Mes goûts, Image et Humeur** de `version-finale` sont
+conservés. Aucun HTML, CSS ou JavaScript de `version_light` n'a été importé.
+L'intégration initiale des sources conservait le front tel quel ; une mise à jour
+du front Mauve raccorde désormais la caméra aux 15 captures, avec progression animée.
 
 ## Sources identiques
 
@@ -115,10 +115,24 @@ Les routes existantes restent disponibles :
 | `POST /api/mood` | JSON `{"emotion":"happy"}`, films correspondant à l'humeur |
 | `POST /api/analyze-frame` | Nouvelle API : accumulation de 15 captures valides |
 
-L'interface existante garde son fonctionnement : portrait importé ou pris avec
-la caméra, analyse, confirmation ou correction de l'humeur, puis recommandations.
-**Elle n'est pas transformée en scanner vidéo automatique.** La nouvelle API de
-15 captures est disponible côté backend, sans changer le front.
+Dans **Humeur**, cliquer sur **Ouvrir la caméra**, puis **Lancer les 15 captures**.
+Un balayage discret accompagne l'aperçu et quinze repères numérotés s'allument un
+par un, avec un compteur de **0 / 15 à 15 / 15**. La progression dépend uniquement
+du nombre de captures validées par le serveur ; elle n'est pas simulée par un timer.
+En l'absence de visage, le compteur reste inchangé et un message demande de se
+replacer. Une seule requête est envoyée à la fois.
+
+À la quinzième capture valide, la caméra se ferme et la dernière image est gardée
+en mémoire comme aperçu. L'utilisateur confirme ou corrige l'humeur proposée avant
+de demander ses films. **Arrêter l'analyse** permet d'interrompre la capture ;
+quitter le mode, masquer la page ou réinitialiser ferme aussi la caméra et annule
+les réponses devenues périmées. Un arrêt conserve le compteur partiel, et une
+nouvelle analyse redémarre à zéro. Les animations respectent la préférence de
+réduction des mouvements. Le portrait importé reste analysé sur une seule image,
+et le choix manuel d'humeur reste disponible.
+
+Les changements d'interface sont dans `plateforme/web_assets/index.html`,
+`vision.css` et `vision.js` ; les trois sources Python du collègue restent identiques.
 
 Pour la première capture, envoyer une image JPEG/PNG/WebP encodée en base64 :
 
@@ -151,6 +165,10 @@ node tests/test_vision_ui.cjs
 Les suites DOM utilisent `artifacts/dom-check/node_modules/jsdom`, comme avant.
 Elles vérifient les événements et les réponses API ; elles ne constituent pas une
 validation visuelle ni un essai de webcam physique.
+La suite `test_vision_ui.cjs` contrôle aussi les quinze pas de progression, l'attente
+sans visage, la sérialisation des requêtes, les réponses tardives, l'arrêt manuel,
+la possibilité de relancer et le rétablissement des commandes après erreur. La
+caméra et les réponses du scanner sont simulées dans cette suite.
 
 Pour rejouer le contrôle avec les vrais modèles et les images de test locales
 `artifacts/vision-check/inception.jpg` et `portrait.jpg` :

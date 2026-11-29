@@ -139,13 +139,23 @@
     <section id="mood-view" class="vision-view" aria-labelledby="mood-title" hidden>
       <p class="eyebrow">LE FILM DU MOMENT</p>
       <h1 id="mood-title">Comment tu te sens<span>on suit ton envie.</span></h1>
-      <p class="description">Choisis ton humeur ou laisse une photo suggérer une expression, puis confirme ton choix.</p>
+      <p class="description">Choisis ton humeur, importe un portrait ou laisse la caméra suivre ton expression sur 15 captures.</p>
       <div class="vision-panel">
         <form id="emotion-form">
           <label for="face-file">Suggérer une humeur avec un portrait</label>
           <input id="face-file" type="file" accept="image/jpeg,image/png,image/webp">
-          <div class="vision-actions"><button id="camera-start" class="text-button" type="button">Ouvrir la caméra</button><button id="camera-capture" class="text-button" type="button" hidden>Prendre la photo</button><button id="camera-stop" class="text-button" type="button" hidden>Fermer la caméra</button></div>
-          <video id="camera-video" class="vision-preview" autoplay playsinline muted hidden></video>
+          <div class="vision-actions"><button id="camera-start" class="text-button" type="button">Ouvrir la caméra</button><button id="camera-capture" class="text-button" type="button" hidden>Lancer les 15 captures</button><button id="camera-stop" class="text-button" type="button" hidden>Fermer la caméra</button></div>
+          <div id="camera-stage" class="camera-stage" hidden>
+            <video id="camera-video" autoplay playsinline muted hidden></video>
+            <div class="camera-reticle" aria-hidden="true"></div>
+            <div class="camera-sweep" aria-hidden="true"></div>
+            <span id="camera-badge" class="camera-badge" aria-hidden="true">Prêt à analyser</span>
+          </div>
+          <div id="frame-progress" class="frame-progress" hidden>
+            <div class="frame-progress-heading"><span id="frame-heading">Lecture de ton expression</span><strong id="frame-count">0 <span>/ 15</span></strong></div>
+            <div id="frame-track" class="frame-track" role="progressbar" aria-label="Captures de l’expression validées" aria-valuemin="0" aria-valuemax="15" aria-valuenow="0" aria-valuetext="0 capture valide sur 15"></div>
+            <p id="frame-status" class="frame-status" role="status" aria-live="polite">Place ton visage face à la caméra.</p>
+          </div>
           <img id="face-preview" class="vision-preview" alt="Portrait à analyser" hidden>
           <button id="emotion-submit" class="primary-button" type="submit">Estimer l’expression</button>
           <p class="vision-note">Photo traitée en mémoire sur le serveur local, sans enregistrement. Une expression ne mesure pas ton état émotionnel : tu peux corriger la suggestion.</p>
