@@ -40,7 +40,9 @@ class LightConfigurationTest(unittest.TestCase):
             (root / ".env").write_text("TMDB_DB_PATH=donnees/catalogue.sqlite3\n")
             with patch("plateforme.config.ROOT", root), patch.dict(os.environ):
                 os.environ.pop("TMDB_DB_PATH", None)
-                self.assertEqual(database_path(), root / "donnees/catalogue.sqlite3")
+                # Windows runners may expose TEMP using an 8.3 alias such as
+                # RUNNER~1; production paths are deliberately canonicalized.
+                self.assertEqual(database_path(), (root / "donnees/catalogue.sqlite3").resolve())
                 self.assertTrue(load_dotenv(root / ".env"))
 
 

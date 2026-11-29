@@ -63,7 +63,7 @@ class CatalogueRepositoryTest(unittest.TestCase):
         with patch("plateforme.catalogue.DEFAULT_DATABASE", self.path), \
              patch("plateforme.config.load_dotenv"), \
              patch.dict("os.environ", {"TMDB_DB_PATH": ""}):
-            self.assertEqual(CatalogueRepository().db_path, self.path)
+            self.assertEqual(CatalogueRepository().db_path, self.path.resolve())
 
     def test_title_fallbacks_and_lightweight_fields(self):
         page = self.repo.list_titles()
