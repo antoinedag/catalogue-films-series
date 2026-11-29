@@ -2,6 +2,7 @@ import os
 import sqlite3
 from emotion_record import detecter_humeur_webcam
 import pandas as pd
+from pathlib import Path
 
 pd.set_option("display.max_columns", None)
 pd.set_option("display.max_colwidth", 60)
@@ -50,18 +51,20 @@ MOOD_EXCLUDE_MAP = {
 }
 
 
-def trouver_base_sqlite(dossier_db: str = r"C:\movies_db") -> str:
-  fichiers_db = [
-      os.path.join(dossier_db, f)
-      for f in os.listdir(dossier_db)
-      if f.endswith((".sqlite3", ".sqlite", ".db"))
-      and os.path.getsize(os.path.join(dossier_db, f)) > 0
-  ]
-  if not fichiers_db:
-    raise FileNotFoundError(
-        f"Aucune base de données valide trouvée dans {dossier_db}"
-    )
-  return max(fichiers_db, key=os.path.getsize)
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+
+def trouver_base_sqlite(MOVIE_RECO : str | Path = BASE_DIR) -> str:
+    dossier = Path(MOVIE_RECO)
+    if not dossier.is_dir():
+        raise FileNotFoundError(f"Dossier introuvable : {dossier}")
+
+    for fichier in dossier.iterdir():
+        if fichier.suffix.lower() in {".sqlite3", ".db", ".sqlite"}:
+            return str(fichier)
+
+    raise FileNotFoundError(f"Aucune base SQLite (.sqlite3 / .db) trouvée dans {dossier}")
 
 
 def preparer_index(conn: sqlite3.Connection):

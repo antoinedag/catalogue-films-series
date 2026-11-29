@@ -19,3 +19,4 @@ faiss-cpu
 
 # Données & recommandation SQLite (emotion_recommandation_2.py)
 pandas
+pathlib
