@@ -2,9 +2,10 @@
 from __future__ import annotations
 
 import argparse
+from io import BytesIO
 from pathlib import Path
 
-from flask import Flask, jsonify, request, send_from_directory
+from flask import Flask, Request, jsonify, request, send_from_directory
 from werkzeug.exceptions import HTTPException
 
 from .catalogue import CatalogueDatabaseError, CatalogueRepository
@@ -15,8 +16,15 @@ from .mood import MoodRecommender
 from .vision import ModelUnavailable, emotion_detector, image_recognizer, read_image
 
 
+class MemoryUploadRequest(Request):
+    """Keep bounded image uploads in RAM instead of Werkzeug's temporary files."""
+    def _get_file_stream(self, total_content_length, content_type, filename=None, content_length=None):
+        return BytesIO()
+
+
 def create_app(db_path: str | Path | None = None) -> Flask:
     app = Flask(__name__, static_folder="web_assets", static_url_path="/assets")
+    app.request_class = MemoryUploadRequest
     app.config["MAX_CONTENT_LENGTH"] = 32 * 1024
     app.config["MAX_FORM_PARTS"] = 4
     app.json.ensure_ascii = False

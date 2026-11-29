@@ -113,7 +113,7 @@ utilise des réponses de modèle simulées ; il contrôle aussi l’API réelle 
 l’annulation des résultats périmés et la fermeture d’une caméra autorisée tardivement.
 Il ne remplace pas un essai de caméra physique ni une évaluation de précision.
 
-Vérifications effectuées le 29 novembre 2026 : 73 tests Python sous Windows avec
+Vérifications effectuées le 29 novembre 2026 : 74 tests Python sous Windows avec
 Python 3.12, ainsi que les deux suites DOM. Les deux modèles ont été exécutés sur
 CPU avec leurs poids locaux vérifiés, y compris via l’API et dans un vrai navigateur.
 L’affiche d’Inception retourne Inception en première correspondance, avec ouverture

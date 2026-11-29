@@ -49,6 +49,15 @@ class VisionMoodTest(unittest.TestCase):
                                     [.9, .5, .8, 99], [0, 1, 2, -1])
         self.assertEqual(matches, [{"movie": "dune", "score": .84}, {"movie": "inception", "score": .8}])
 
+    def test_large_portrait_upload_remains_in_memory(self):
+        from flask import request
+        with self.app.test_request_context("/api/emotion", method="POST",
+                data={"image": (BytesIO(b"x" * 600_000), "portrait.png")}):
+            self.app.preprocess_request()
+            stream = request.files["image"].stream
+            self.assertIsInstance(stream, BytesIO)
+            self.assertEqual(len(stream.read()), 600_000)
+
     def test_identify_api_resolves_catalogue_and_detail(self):
         recognizer = Mock()
         recognizer.identify.return_value = [{"movie": "Original 1", "score": .9}]
