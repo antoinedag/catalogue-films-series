@@ -1,5 +1,7 @@
 # Catalogue JSON de films et séries
 
+> **Version finale intégrée :** la branche `version-finale` rassemble Mauve, la reconnaissance d’image et les recommandations selon l’humeur. Suivre [le guide d’installation et des quatre modes](README_INTEGRATION.md).
+
 > **Tester Mauve en équipe :** suivre [le guide de la branche de test](docs/TESTER_MAUVE.md), puis lancer `uv run --locked python -m plateforme.web --port 8000` et ouvrir http://localhost:8000. Voir [le guide de l’application locale](README_MAUVE.md) pour les cartes, les filtres et le carrousel.
 
 > **Recommandation personnalisée :** le mode **Mes goûts** part de trois films aimés et propose cinq films expliqués. Le [guide du moteur et du rendu scolaire](README_RECOMMANDATION.md) présente le calcul et le notebook à exécuter `notebooks/02_recommandation_personnalisee.ipynb`.

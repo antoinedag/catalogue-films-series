@@ -486,6 +486,7 @@ $("skip").addEventListener("click", skipStep);
 $("back").addEventListener("click", back);
 $("restart").addEventListener("click", () => {
   if (window.MauveModes?.current === "taste") window.dispatchEvent(new Event("mauve:taste-reset"));
+  else if (["image", "mood"].includes(window.MauveModes?.current)) window.dispatchEvent(new Event("mauve:vision-reset"));
   else restart();
 });
 $("retry").addEventListener("click", () => config ? discover() : start());

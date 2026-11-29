@@ -158,21 +158,22 @@
 
   const modes = window.MauveModes = { current: "home" };
   function setMode(mode, updateHash = true) {
-    if (!["home", "explore", "taste"].includes(mode)) mode = "home";
+    if (!["home", "explore", "taste", "image", "mood"].includes(mode)) mode = "home";
     modes.current = mode; document.body.dataset.mode = mode;
     $("home-view").hidden = mode !== "home"; $("explore-view").hidden = mode !== "explore"; $("taste-view").hidden = mode !== "taste";
+    $("image-view").hidden = mode !== "image"; $("mood-view").hidden = mode !== "mood";
     $("mode-switch").hidden = mode === "home"; $("mode-switch").dataset.active = mode;
     $("restart").hidden = mode === "home";
     document.querySelectorAll("#mode-switch button").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.mode === mode)));
-    document.title = `Mauve — ${mode === "taste" ? "Mes goûts" : mode === "explore" ? "Explorer" : "Trouve ta prochaine histoire"}`;
+    document.title = `Mauve — ${{ taste: "Mes goûts", explore: "Explorer", image: "Image", mood: "Humeur" }[mode] || "Trouve ta prochaine histoire"}`;
     if (updateHash) {
-      const hash = mode === "explore" ? "#explorer" : mode === "taste" ? "#mes-gouts" : "";
+      const hash = { explore: "#explorer", taste: "#mes-gouts", image: "#image", mood: "#humeur" }[mode] || "";
       if (location.hash !== hash) window.history.pushState(null, "", location.pathname + location.search + hash);
     }
     if (mode !== "taste") searches.forEach((controller, index) => { controller?.abort(); searchSerials[index]++; closeSearch(index); });
     window.dispatchEvent(new CustomEvent("mauve:mode-change", { detail: mode }));
   }
-  const readLocation = () => setMode(location.hash === "#explorer" ? "explore" : location.hash === "#mes-gouts" ? "taste" : "home", false);
+  const readLocation = () => setMode(({ "#explorer": "explore", "#mes-gouts": "taste", "#image": "image", "#humeur": "mood" })[location.hash] || "home", false);
   document.querySelectorAll("[data-mode]").forEach(button => { if (button.tagName === "BUTTON") button.addEventListener("click", () => setMode(button.dataset.mode)); });
   document.querySelector(".brand").addEventListener("click", event => { event.preventDefault(); setMode("home"); });
   window.addEventListener("hashchange", readLocation); window.addEventListener("popstate", readLocation);

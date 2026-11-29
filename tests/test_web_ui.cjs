@@ -56,6 +56,7 @@ function dom(stored, mode='explore', tasteStored=null) {
   w.eval(fs.readFileSync('plateforme/web_assets/selection-layout.js', 'utf8'));
   w.eval(fs.readFileSync('plateforme/web_assets/app.js', 'utf8'));
   w.eval(fs.readFileSync('plateforme/web_assets/modes.js', 'utf8'));
+  w.eval(fs.readFileSync('plateforme/web_assets/vision.js', 'utf8'));
   return w;
 }
 async function until(check, label) {

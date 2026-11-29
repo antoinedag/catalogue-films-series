@@ -1,4 +1,3 @@
-opencv-python
-deepface
-tf_keras
-pandas
+# Installation du projet et des modèles locaux (depuis la racine).
+# Recommandé : uv sync --locked --extra ai
+-e .[ai]

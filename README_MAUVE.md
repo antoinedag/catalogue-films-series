@@ -1,5 +1,9 @@
 # Mauve — interface locale de découverte
 
+> La branche `version-finale` ajoute les modes **Image** et **Humeur**. Suivre
+> [le guide de la version intégrée](README_INTEGRATION.md) pour les quatre modes,
+> les dépendances IA et leurs limites. Le parcours ci-dessous décrit la base Mauve.
+
 Mauve propose deux façons de choisir une histoire : **Explorer**, par cartes et filtres, et **Mes goûts**, à partir de trois films aimés. La branche `test-mauve` permet à l’équipe de tester cette version sur chaque PC avant son intégration dans `main`. Pour récupérer la branche et les données, suivre [le guide de test en équipe](docs/TESTER_MAUVE.md).
 
 ## Démarrer sous Windows

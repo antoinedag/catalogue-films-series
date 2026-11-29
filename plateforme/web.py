@@ -10,16 +10,54 @@ from werkzeug.exceptions import HTTPException
 from .catalogue import CatalogueDatabaseError, CatalogueRepository
 from .discovery import DiscoveryService
 from .recommendation import RecommendationEngine
+from .image_catalogue import ImageCatalogue
+from .mood import MoodRecommender
+from .vision import ModelUnavailable, emotion_detector, image_recognizer, read_image
 
 
 def create_app(db_path: str | Path | None = None) -> Flask:
     app = Flask(__name__, static_folder="web_assets", static_url_path="/assets")
     app.config["MAX_CONTENT_LENGTH"] = 32 * 1024
+    app.config["MAX_FORM_PARTS"] = 4
     app.json.ensure_ascii = False
     service = DiscoveryService(CatalogueRepository(db_path))
     app.extensions["discovery"] = service
     recommender = RecommendationEngine(service)
     app.extensions["recommender"] = recommender
+    app.extensions["mood"] = MoodRecommender(service)
+    app.extensions["image_catalogue"] = ImageCatalogue(service)
+    app.extensions["image_recognizer"] = image_recognizer()
+    app.extensions["emotion_detector"] = emotion_detector()
+
+    @app.before_request
+    def upload_limit():
+        if request.endpoint in {"identify", "emotion"}:
+            request.max_content_length = 9 * 1024 * 1024
+
+    def uploaded_image():
+        if "image" not in request.files:
+            raise ValueError("Ajoute une image dans le champ image.")
+        return read_image(request.files["image"].read(8 * 1024 * 1024 + 1))
+
+    @app.post("/api/identify")
+    def identify():
+        matches = app.extensions["image_recognizer"].identify(uploaded_image())
+        return jsonify(app.extensions["image_catalogue"].resolve(matches))
+
+    @app.post("/api/emotion")
+    def emotion():
+        return jsonify(app.extensions["emotion_detector"].detect(uploaded_image()))
+
+    @app.post("/api/mood")
+    def mood():
+        data = request.get_json()
+        if not isinstance(data, dict):
+            raise ValueError("Une humeur est attendue.")
+        return jsonify(app.extensions["mood"].recommend(data.get("emotion")))
+
+    @app.errorhandler(ModelUnavailable)
+    def unavailable(error):
+        return jsonify(error=str(error)), 503
 
     @app.get("/")
     def index():
@@ -66,7 +104,8 @@ def create_app(db_path: str | Path | None = None) -> Flask:
     def headers(response):
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
-        response.headers["Content-Security-Policy"] = "default-src 'self'; img-src 'self' https://image.tmdb.org data:; style-src 'self'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'"
+        response.headers["Permissions-Policy"] = "camera=(self), microphone=()"
+        response.headers["Content-Security-Policy"] = "default-src 'self'; img-src 'self' https://image.tmdb.org data: blob:; media-src 'self' blob:; style-src 'self'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'"
         if request.path.startswith("/api/"):
             response.headers["Cache-Control"] = "no-store"
         return response

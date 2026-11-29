@@ -10,9 +10,11 @@
   <link rel="stylesheet" href="/assets/style.css">
   <link rel="stylesheet" href="/assets/selection.css">
   <link rel="stylesheet" href="/assets/modes.css">
+  <link rel="stylesheet" href="/assets/vision.css">
   <script src="/assets/selection-layout.js" defer></script>
   <script src="/assets/app.js" defer></script>
   <script src="/assets/modes.js" defer></script>
+  <script src="/assets/vision.js" defer></script>
 </head>
 <body>
   <svg class="svg-definitions" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -36,12 +38,14 @@
       <span class="mode-thumb" aria-hidden="true"></span>
       <button type="button" data-mode="explore" aria-pressed="false">Explorer</button>
       <button type="button" data-mode="taste" aria-pressed="false">Mes goûts</button>
+      <button type="button" data-mode="image" aria-pressed="false">Image</button>
+      <button type="button" data-mode="mood" aria-pressed="false">Humeur</button>
     </div>
     <button type="button" id="restart" class="quiet-button" hidden>Recommencer <span aria-hidden="true">↻</span></button>
   </header>
   <main>
     <section id="home-view" class="home-view" aria-labelledby="home-title">
-      <p class="eyebrow">UNE ENVIE. DEUX FAÇONS DE LA SUIVRE.</p>
+      <p class="eyebrow">UNE ENVIE. QUATRE FAÇONS DE LA SUIVRE.</p>
       <h1 id="home-title">Ta prochaine histoire<span>commence avec toi.</span></h1>
       <p class="description">Tu as déjà des films en tête, ou tu te laisses surprendre ?</p>
       <div class="entry-options">
@@ -56,6 +60,18 @@
           <span class="entry-caption">PARTIR DE MES COUPS DE CŒUR</span><strong>J’ai des films en tête</strong>
           <span>Trois films que tu aimes.<br>Cinq nouvelles pistes à découvrir.</span>
           <span class="entry-tag">Recommandations personnalisées</span>
+        </button>
+        <button type="button" class="entry-card" data-mode="image">
+          <svg class="entry-art" aria-hidden="true"><use href="#series"/></svg>
+          <span class="entry-caption">RETROUVER UNE HISTOIRE</span><strong>J’ai une image</strong>
+          <span>Une scène, un souvenir.<br>Retrouve les œuvres les plus proches.</span>
+          <span class="entry-tag">Quatre univers à reconnaître</span>
+        </button>
+        <button type="button" class="entry-card" data-mode="mood">
+          <svg class="entry-art" aria-hidden="true"><use href="#spark"/></svg>
+          <span class="entry-caption">ÉCOUTER MON HUMEUR</span><strong>Selon mon humeur</strong>
+          <span>Choisis ton humeur, ou essaie une photo.<br>Des films pour accompagner ton moment.</span>
+          <span class="entry-tag">À toi de donner le ton</span>
         </button>
       </div>
       <p class="home-note">Une fois lancé, change de mode à tout moment. Tes choix restent là.</p>
@@ -104,6 +120,45 @@
         <div id="taste-result-cards" class="taste-result-cards"></div>
         <p class="taste-footnote">La proximité décrit des caractéristiques communes ; elle n’est pas une probabilité de te plaire. Les films choisis sont exclus. Au moins 100 votes par proposition.</p>
       </section>
+    </section>
+    <section id="image-view" class="vision-view" aria-labelledby="image-title" hidden>
+      <p class="eyebrow">UNE IMAGE, UNE PISTE</p>
+      <h1 id="image-title">Cette scène te dit quelque chose<span>retrouvons son histoire.</span></h1>
+      <p class="description">Reconnaissance limitée à Dragon Ball, Dune, Inception et Interstellar.</p>
+      <form id="image-form" class="vision-panel">
+        <label for="scene-file">Une image de la scène</label>
+        <input id="scene-file" type="file" accept="image/jpeg,image/png,image/webp" required>
+        <p class="vision-note">JPEG, PNG ou WebP · 8 Mo maximum. L’image est traitée en mémoire sur le serveur local.</p>
+        <img id="scene-preview" class="vision-preview" alt="Image à identifier" hidden>
+        <button id="image-submit" class="primary-button" type="submit">Identifier l’image</button>
+      </form>
+      <p id="image-status" role="status" aria-live="polite" class="taste-status"></p>
+      <div id="image-error" class="error-box" role="alert" hidden></div>
+      <div id="image-results" class="vision-results" aria-live="polite"></div>
+    </section>
+    <section id="mood-view" class="vision-view" aria-labelledby="mood-title" hidden>
+      <p class="eyebrow">LE FILM DU MOMENT</p>
+      <h1 id="mood-title">Comment tu te sens<span>on suit ton envie.</span></h1>
+      <p class="description">Choisis ton humeur ou laisse une photo suggérer une expression, puis confirme ton choix.</p>
+      <div class="vision-panel">
+        <form id="emotion-form">
+          <label for="face-file">Suggérer une humeur avec un portrait</label>
+          <input id="face-file" type="file" accept="image/jpeg,image/png,image/webp">
+          <div class="vision-actions"><button id="camera-start" class="text-button" type="button">Ouvrir la caméra</button><button id="camera-capture" class="text-button" type="button" hidden>Prendre la photo</button><button id="camera-stop" class="text-button" type="button" hidden>Fermer la caméra</button></div>
+          <video id="camera-video" class="vision-preview" autoplay playsinline muted hidden></video>
+          <img id="face-preview" class="vision-preview" alt="Portrait à analyser" hidden>
+          <button id="emotion-submit" class="primary-button" type="submit">Estimer l’expression</button>
+          <p class="vision-note">Photo traitée en mémoire sur le serveur local, sans enregistrement. Une expression ne mesure pas ton état émotionnel : tu peux corriger la suggestion.</p>
+        </form>
+        <form id="mood-form" class="mood-choice">
+          <label for="mood-choice">Mon humeur</label>
+          <select id="mood-choice"><option value="happy">Joyeuse</option><option value="sad">Triste</option><option value="angry">Énervée</option><option value="neutral">Neutre</option></select>
+          <button id="mood-submit" class="primary-button" type="submit">Trouver mes films</button>
+        </form>
+      </div>
+      <p id="mood-status" role="status" aria-live="polite" class="taste-status"></p>
+      <div id="mood-error" class="error-box" role="alert" hidden></div>
+      <div id="mood-results" class="taste-result-cards" aria-live="polite"></div>
     </section>
   </main>
   <footer><span>Fait pour les indécis. Et les passionnés.</span><span>Données <strong>TMDB</strong> · Disponibilités <strong>JustWatch</strong><span class="footer-detail"> · Sans approbation ni certification de TMDB.</span></span></footer>
