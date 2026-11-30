@@ -1,4 +1,4 @@
-"""Run Mauve locally: uv run --locked python -m plateforme.web."""
+"""Run MovieCard locally: uv run --locked python -m plateforme.web."""
 from __future__ import annotations
 
 import argparse
@@ -11,7 +11,7 @@ from flask import Flask, Request, jsonify, request, send_from_directory
 from werkzeug.exceptions import HTTPException
 
 from .catalogue import CatalogueDatabaseError, CatalogueRepository
-from .discovery import DiscoveryService
+from .discovery import BRAND, DiscoveryService
 from .recommendation import RecommendationEngine
 from .image_catalogue import ImageCatalogue
 from .mood import MoodRecommender
@@ -104,11 +104,22 @@ def create_app(db_path: str | Path | None = None) -> Flask:
     @app.get("/api/titles/<title_id>")
     def title(title_id):
         item = service.detail(title_id)
-        return (jsonify(item), 200) if item else (jsonify(error="Ce titre est introuvable."), 404)
+        if item is None:
+            return jsonify(error="Ce titre est introuvable."), 404
+
+        item["recommendations"] = recommender.detail_sections(title_id)
+        return jsonify(item)
 
     @app.get("/api/search")
     def search():
-        return jsonify(recommender.search(request.args.get("q", "")))
+        query = request.args.get("q", "")
+        if request.args.get("scope") == "all":
+            if len(query) > 120:
+                raise ValueError("La recherche doit contenir au maximum 120 caractères.")
+            if len(query.strip()) < 2:
+                return jsonify(items=[], has_more=False)
+            return jsonify(service.repository.search_titles(query, limit=8))
+        return jsonify(recommender.search(query))
 
     @app.post("/api/recommend")
     def recommend():
@@ -144,7 +155,7 @@ def create_app(db_path: str | Path | None = None) -> Flask:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Mauve, découverte locale de films et séries")
+    parser = argparse.ArgumentParser(description=f"{BRAND}, découverte locale de films et séries")
     parser.add_argument("--port", type=int, default=8000)
     parser.add_argument("--db", type=Path)
     args = parser.parse_args()
@@ -153,7 +164,7 @@ def main():
         app = create_app(args.db)
     except (FileNotFoundError, CatalogueDatabaseError) as error:
         parser.exit(1, f"Impossible de démarrer : {error}\n")
-    print(f"Mauve est prête : http://localhost:{args.port} (Ctrl+C pour arrêter)", flush=True)
+    print(f"{BRAND} est prête : http://localhost:{args.port} (Ctrl+C pour arrêter)", flush=True)
     app.run(host="127.0.0.1", port=args.port, debug=False, use_reloader=False)
 
 

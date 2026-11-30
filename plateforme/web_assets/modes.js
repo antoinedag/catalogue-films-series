@@ -165,7 +165,7 @@
     $("mode-switch").hidden = mode === "home"; $("mode-switch").dataset.active = mode;
     $("restart").hidden = mode === "home";
     document.querySelectorAll("#mode-switch button").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.mode === mode)));
-    document.title = `Mauve — ${{ taste: "Mes goûts", explore: "Explorer", image: "Image", mood: "Humeur" }[mode] || "Trouve ta prochaine histoire"}`;
+    document.title = `MovieCard — ${{ taste: "Mes goûts", explore: "Explorer", image: "Image", mood: "Humeur" }[mode] || "Trouve ta prochaine histoire"}`;
     if (updateHash) {
       const hash = { explore: "#explorer", taste: "#mes-gouts", image: "#image", mood: "#humeur" }[mode] || "";
       if (location.hash !== hash) window.history.pushState(null, "", location.pathname + location.search + hash);

@@ -57,6 +57,7 @@ function dom(stored, mode='explore', tasteStored=null) {
   w.eval(fs.readFileSync('plateforme/web_assets/app.js', 'utf8'));
   w.eval(fs.readFileSync('plateforme/web_assets/modes.js', 'utf8'));
   w.eval(fs.readFileSync('plateforme/web_assets/vision.js', 'utf8'));
+  w.eval(fs.readFileSync('plateforme/web_assets/search.js', 'utf8'));
   return w;
 }
 async function until(check, label) {
@@ -104,6 +105,41 @@ function point(w,target,type,x,y,id=1){
   assert.equal(swipePosition(-500).value,0);
   assert.equal(swipePosition(500).value,100);
   let w = dom(); await ready(w);
+  const search = w.document.getElementById('program-search');
+  const panel = w.document.getElementById('program-search-panel');
+  async function searchProgram(query) {
+    search.focus(); search.value = query; search.dispatchEvent(new w.Event('input', {bubbles:true}));
+    await until(()=>!inFlight && w.document.querySelectorAll('.program-suggestion').length, 'header search results');
+  }
+  await searchProgram('Avatar');
+  assert.ok([...w.document.querySelectorAll('.program-suggestion small')].some(node=>node.textContent.includes('Série')));
+  assert.ok([...w.document.querySelectorAll('.program-suggestion small')].some(node=>node.textContent.includes('Film')));
+  search.dispatchEvent(new w.KeyboardEvent('keydown', {key:'ArrowDown',bubbles:true}));
+  assert.equal(search.getAttribute('aria-activedescendant'), 'program-option-0');
+  w.document.getElementById('header-search').dispatchEvent(new w.Event('submit',{bubbles:true,cancelable:true}));
+  await until(()=>!inFlight && w.document.getElementById('detail-content').querySelector('h2'), 'searched detail');
+  assert.ok(w.document.getElementById('detail-dialog').open);
+  assert.ok(panel.hidden);
+  w.document.getElementById('close-detail').click();
+  for (const mode of ['home','explore','taste','image','mood']) {
+    if(mode==='home') w.document.querySelector('.brand').click();
+    else w.document.querySelector(`#mode-switch [data-mode="${mode}"]`).click();
+    assert.ok(!search.closest('[hidden]'), `Header search available in ${mode}`);
+    await searchProgram('Interstellar');
+    search.dispatchEvent(new w.KeyboardEvent('keydown', {key:'Escape',bubbles:true,cancelable:true}));
+    assert.ok(panel.hidden);
+  }
+  await searchProgram('Interstellar');
+  w.document.querySelector('.program-suggestion').click();
+  await until(()=>!inFlight && w.document.getElementById('detail-content').querySelector('h2'), 'clicked search result');
+  assert.match(w.document.getElementById('detail-content').textContent, /Interstellar/);
+  w.document.getElementById('close-detail').click();
+  search.focus(); search.value='zzzzzzzzzzzzzzzzzz'; search.dispatchEvent(new w.Event('input',{bubbles:true}));
+  await until(()=>w.document.getElementById('program-search-status').textContent.includes('Aucun programme'), 'empty header search');
+  search.value='Avatar'; search.dispatchEvent(new w.Event('input',{bubbles:true}));
+  search.value=''; search.dispatchEvent(new w.Event('input',{bubbles:true}));
+  await delay(250); assert.ok(panel.hidden, 'Clearing cancels pending search');
+  w.document.querySelector('#mode-switch [data-mode="explore"]').click();
   const ids=[...w.document.querySelectorAll('[id]')].map(e=>e.id);
   assert.equal(ids.length,new Set(ids).size,'HTML IDs must be unique');
   assert.equal(w.document.querySelectorAll('.choice-card').length, 2);

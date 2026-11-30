@@ -47,7 +47,7 @@ def model_error(error: Exception) -> ModelUnavailable:
         "Le modèle local est indisponible. Installe les dépendances avec "
         "uv sync --locked --extra ai, puis réessaie. Internet est nécessaire "
         "au premier chargement des modèles. Tu peux aussi lancer "
-        "uv run --locked python scripts/preparer_modeles.py avant de démarrer Mauve."
+        "uv run --locked python scripts/preparer_modeles.py avant de démarrer MovieCard."
     )
 
 

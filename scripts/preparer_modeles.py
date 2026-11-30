@@ -56,7 +56,7 @@ def download(repo: str, filename: str, destination: Path, expected: str):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Préparer les modèles IA de Mauve (environ 950 Mo)")
+    parser = argparse.ArgumentParser(description="Préparer les modèles IA de MovieCard (environ 950 Mo)")
     parser.add_argument("--model", choices=("all", "image", "emotion"), default="all")
     parser.add_argument("--directory", type=Path, default=Path(os.environ.get("MAUVE_MODEL_DIR", ROOT / "artifacts" / "models")))
     args = parser.parse_args()

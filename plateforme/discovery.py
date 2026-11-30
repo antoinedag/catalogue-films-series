@@ -8,7 +8,7 @@ from typing import Any
 
 from .catalogue import CatalogueRepository
 
-BRAND = "Mauve"
+BRAND = "MovieCard"
 STEPS = [
     ("type", "Format", "Ce soir, tu es plutôt…", "Une grande histoire. Ou encore un épisode ?"),
     ("genre", "Genre", "Dans quel univers ?", "Suis ton envie. On s’occupe de la suite."),

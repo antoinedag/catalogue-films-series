@@ -11,10 +11,12 @@
   <link rel="stylesheet" href="/assets/selection.css">
   <link rel="stylesheet" href="/assets/modes.css">
   <link rel="stylesheet" href="/assets/vision.css">
+  <link rel="stylesheet" href="/assets/search.css">
   <script src="/assets/selection-layout.js" defer></script>
   <script src="/assets/app.js" defer></script>
   <script src="/assets/modes.js" defer></script>
   <script src="/assets/vision.js" defer></script>
+  <script src="/assets/search.js" defer></script>
 </head>
 <body>
   <svg class="svg-definitions" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -33,6 +35,17 @@
   <div class="ambient" aria-hidden="true"></div>
   <header class="site-header">
     <a class="brand" href="/" aria-label="MovieCard, accueil"><span class="brand-icon"><svg><use href="#play"/></svg></span>MovieCard<span class="brand-dot">.</span></a>
+    <form id="header-search" class="header-search" role="search" autocomplete="off">
+      <label class="sr-only" for="program-search">Rechercher un film ou une série</label>
+      <div class="header-search-field">
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
+        <input id="program-search" type="search" name="q" placeholder="Rechercher un film, une série…" maxlength="120" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="program-suggestions" aria-describedby="program-search-status" spellcheck="false">
+      </div>
+      <div id="program-search-panel" class="program-search-panel" hidden>
+        <p id="program-search-status" class="program-search-status" role="status" aria-live="polite"></p>
+        <div id="program-suggestions" role="listbox" aria-label="Programmes trouvés"></div>
+      </div>
+    </form>
     <span class="header-caption">MOINS CHERCHER. <span>PLUS RESSENTIR.</span></span>
     <div id="mode-switch" class="mode-switch" role="group" aria-label="Mode de découverte" hidden>
       <span class="mode-thumb" aria-hidden="true"></span>

@@ -95,6 +95,75 @@ class RecommendationEngine:
                 profile[token] += value / len(title_ids)
         return normalize(dict(profile))
 
+    def detail_sections(self, title_id: str, limit: int = 20) -> dict[str, list[dict]]:
+        """Recommandations à afficher sous la fiche d'un film ou d'une série."""
+        current = self.discovery.by_id.get(title_id)
+        if current is None:
+            return {}
+
+        def summaries(rows):
+            return [
+                self.discovery.summary(row)
+                for row in rows
+                if row["id"] != title_id
+            ][:limit]
+
+        sections = {
+            "era": [],
+            "music": [],
+            "clothing": [],
+            "time": [],
+            "actors": [],
+            "producer": [],
+            "similar": [],
+        }
+
+        # Les quatre critères estimés sont déjà présents dans l'index du catalogue.
+        for key in ("era", "music", "clothing", "moment"):
+            value = current.get(key)
+            if value:
+                matches = [
+                    row for row in self.discovery.rows
+                    if row["id"] != title_id
+                    and row["type"] == current["type"]
+                    and row.get(key) == value
+                ]
+                sections[{
+                    "era": "era",
+                    "music": "music",
+                    "clothing": "clothing",
+                    "moment": "time",
+                }[key]] = summaries(matches)
+
+        # Similarité de contenu existante : moteur limité aux films.
+        if title_id in self.films:
+            sections["similar"] = self.recommend(
+                [title_id], limit=limit, min_votes=0
+            )["items"]
+
+            # Acteurs et réalisateurs communs à partir des caractéristiques indexées.
+            current_features = self.features[title_id]
+            for key in ("cast", "director"):
+                shared = current_features[key]
+                if not shared:
+                    continue
+
+                matches = [
+                    row for film_id, row in self.films.items()
+                    if film_id != title_id
+                    and shared.intersection(self.features[film_id][key])
+                ]
+                matches.sort(key=lambda row: (
+                    -len(shared.intersection(self.features[row["id"]][key])),
+                    -(row["votes"] or 0),
+                    row["id"],
+                ))
+
+                if key == "cast":
+                    sections["actors"] = summaries(matches)
+
+        return sections
+
     def recommend(self, title_ids: list[str], *, limit: int = 5, min_votes: int = 100,
                   method: str = "content", diversify: bool = True) -> dict:
         if not isinstance(title_ids, list) or not 1 <= len(title_ids) <= 3 or any(not isinstance(key, str) or key not in self.films for key in title_ids):

@@ -453,6 +453,7 @@ function restart() { controller?.abort(); state = fresh(); history = []; discove
 async function openDetail(id) {
   detailController?.abort(); detailController = new AbortController();
   const activeController = detailController;
+
   $("detail-content").replaceChildren(el("div", "detail-loading", "On ouvre la fiche…"));
   if (!$("detail-dialog").open) $("detail-dialog").showModal();
   try {
@@ -476,6 +477,71 @@ async function openDetail(id) {
       const group = el("div"); const dd = el("dd", "", estimate.value || "Non renseigné");
       dd.append(el("small", "", ` · confiance ${estimate.confidence}`)); group.append(el("dt", "", estimate.label), dd); list.append(group);
     }); estimates.append(list); copy.append(estimates);
+    const recommendationSections = [
+  { key: "similar", title: "Vous apprécierez aussi" },
+  { key: "actors", title: "Des mêmes acteurs" },
+  { key: "producer", title: "Du même producteur" },
+  { key: "era", title: "De la même époque" },
+  { key: "music", title: "Du même univers musical" },
+  { key: "clothing", title: "Du même style vestimentaire" },
+  { key: "time", title: "À regarder au même moment de la journée" },
+];
+
+const recommendations = el("div", "detail-recommendations");
+
+for (const section of recommendationSections) {
+  const titles = (data.recommendations?.[section.key] || [])
+    .filter((item) => String(item.id) !== String(data.id ?? id));
+
+  if (!titles.length) continue;
+
+  const row = el("section", "recommendation-section");
+  const track = el("div", "recommendation-track");
+
+  for (const [index, item] of titles.entries()) {
+    const card = el("button", "recommendation-card");
+    card.type = "button";
+    card.hidden = index >= 5;
+    card.append(
+      poster(item.poster_url, item.titre, "recommendation-poster"),
+      el("span", "recommendation-title", item.titre || "Titre inconnu")
+    );
+
+    if (item.annee) {
+      card.append(el("span", "recommendation-year", String(item.annee)));
+    }
+
+    card.addEventListener("click", () => openDetail(item.id));
+    track.append(card);
+  }
+
+  row.append(el("h3", "", section.title), track);
+
+  if (titles.length > 5) {
+    const more = el("button", "recommendation-more", "Voir plus");
+    more.type = "button";
+    more.setAttribute("aria-expanded", "false");
+
+    more.addEventListener("click", () => {
+      const expanded = more.getAttribute("aria-expanded") === "true";
+
+      track.querySelectorAll(".recommendation-card").forEach((card, index) => {
+        card.hidden = expanded && index >= 5;
+      });
+
+      more.textContent = expanded ? "Voir plus" : "Voir moins";
+      more.setAttribute("aria-expanded", String(!expanded));
+    });
+
+    row.append(more);
+  }
+
+  recommendations.append(row);
+}
+
+if (recommendations.childElementCount) {
+  copy.append(recommendations);
+}
     $("detail-content").replaceChildren(layout);
   } catch (error) {
     if (error.name !== "AbortError") $("detail-content").replaceChildren(el("p", "detail-loading", error.message || "Impossible de charger cette fiche."));

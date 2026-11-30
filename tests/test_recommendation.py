@@ -118,6 +118,16 @@ class RecommendationTest(unittest.TestCase):
         self.assertIsNotNone(result["notice"])
         self.assertEqual(self.engine.recommend(["movie:1"], min_votes=1000000)["items"], [])
 
+    def test_header_search_includes_series_without_changing_film_search(self):
+        result = self.client.get("/api/search?scope=all&q=Space").get_json()
+        self.assertIn("tv:1", [item["id"] for item in result["items"]])
+        self.assertTrue(any(item["type"] == "film" for item in result["items"]))
+        self.assertNotIn("tv:1", [item["id"] for item in self.client.get("/api/search?q=Space").get_json()["items"]])
+        self.assertEqual(self.client.get("/api/search?scope=all&q=x").get_json()["items"], [])
+        self.assertEqual(self.client.get("/api/search?scope=all&q=Absent").get_json()["items"], [])
+        self.assertEqual(self.client.get("/api/search?scope=all&q=" + "x" * 121).status_code, 400)
+        self.assertEqual(hashlib.sha256(self.path.read_bytes()).hexdigest(), self.digest)
+
     def test_invalid_inputs(self):
         for seeds in [[], ["movie:1", "movie:1"], ["movie:999"], ["tv:1"], [True], "movie:1", ["movie:1"]*4]:
             with self.subTest(seeds=seeds), self.assertRaises(ValueError):
