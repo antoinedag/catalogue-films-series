@@ -1,0 +1,67 @@
+{
+  "format": "gzip",
+  "archives": [
+    {
+      "nom": "catalogue_tmdb_20000.json.gz",
+      "octets": 105773021,
+      "sha256": "03801dbcef8cf9a9ca189a6a2797c6736a087a56e040d769bb453d7cacb816ff",
+      "md5": "6e821f051d656ff17fc08e063b2f8612",
+      "contenu": {
+        "nom": "catalogue_tmdb_20000.json",
+        "octets": 779556916,
+        "sha256": "915cef3fa5edf52d39507d70745ac949099e31356010a82da757d72383f9df5d"
+      },
+      "parties": [
+        {
+          "nom": "catalogue_tmdb_20000.json.gz.part001",
+          "octets": 94371840,
+          "sha256": "0fa2ecfe45dc621c67625cafda291bf34775933b92fec8a723dc8e65a0d2cb66",
+          "md5": "a75593c40039cb23806a90228986e278"
+        },
+        {
+          "nom": "catalogue_tmdb_20000.json.gz.part002",
+          "octets": 11401181,
+          "sha256": "0b92ffd095e5cefea62bf774ea1a2a7f0e8a3fdfcc6fd0587118581ae78b9c83",
+          "md5": "56aee1270d3aebfb2dc7c36c3e37a622"
+        }
+      ]
+    },
+    {
+      "nom": "catalogue_tmdb_20000.sqlite3.gz",
+      "octets": 354905309,
+      "sha256": "45c88def5307b9c7a31ea2964f41987397ba56a3cdabecefe25fb5c9d544aa32",
+      "md5": "be5fcb91f972001086cb10dec8dac60d",
+      "contenu": {
+        "nom": "catalogue_tmdb_20000.sqlite3",
+        "octets": 1563144192,
+        "sha256": "6ab73e69ef2cdc7ec763bb4cd10ca4b0b458edbf44e06e512e8aedacf4698568"
+      },
+      "parties": [
+        {
+          "nom": "catalogue_tmdb_20000.sqlite3.gz.part001",
+          "octets": 94371840,
+          "sha256": "a5175cb2fcfb4df30112caf8da353c19a72f33f619aab38ccf7c3f02cabd8bc3",
+          "md5": "60678b4305b38a8c546f1a293c8b8cea"
+        },
+        {
+          "nom": "catalogue_tmdb_20000.sqlite3.gz.part002",
+          "octets": 94371840,
+          "sha256": "00224c4df01db598241ab6bd3ef9e3aa7dd99d5574597c510b051f2ed369c770",
+          "md5": "796cab77bda9fac11ec498a776151b20"
+        },
+        {
+          "nom": "catalogue_tmdb_20000.sqlite3.gz.part003",
+          "octets": 94371840,
+          "sha256": "80cd622acc841fa8a2d205e55005a5b31d16b0dd7ac704a321b35e5bfe3b0014",
+          "md5": "e5740bec005f2338a04f103ba0de5df7"
+        },
+        {
+          "nom": "catalogue_tmdb_20000.sqlite3.gz.part004",
+          "octets": 71789789,
+          "sha256": "7cc2bef49abfd8bbbf628cc7490f0fc3247943b0037f06589be414addebca64d",
+          "md5": "b147bf082d02e7210afb37402bd44cfd"
+        }
+      ]
+    }
+  ]
+}
