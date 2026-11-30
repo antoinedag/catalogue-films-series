@@ -104,7 +104,11 @@ def create_app(db_path: str | Path | None = None) -> Flask:
     @app.get("/api/titles/<title_id>")
     def title(title_id):
         item = service.detail(title_id)
-        return (jsonify(item), 200) if item else (jsonify(error="Ce titre est introuvable."), 404)
+        if item is None:
+            return jsonify(error="Ce titre est introuvable."), 404
+
+        item["recommendations"] = recommender.detail_sections(title_id)
+        return jsonify(item)
 
     @app.get("/api/search")
     def search():
